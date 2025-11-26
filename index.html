@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Comunicación con Gradia para Consumertec</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+  <style>
+    :root{
+      --bg:#020617;
+      --card:#020617;
+      --border:#1f2937;
+      --accent:#22d3ee;
+      --accent2:#4ade80;
+      --text:#e5e7eb;
+      --muted:#9ca3af;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+      background:radial-gradient(circle at top,#0f172a,#020617);
+      color:var(--text);
+      padding:12px;
+    }
+    .card{
+      width:min(960px,100%);
+      max-height:95vh;
+      background:var(--card);
+      border-radius:20px;
+      border:1px solid var(--border);
+      padding:20px 22px;
+      box-shadow:0 18px 45px rgba(0,0,0,0.55);
+      overflow-y:auto;
+    }
+    h1{
+      font-size:1.9rem;
+      margin-bottom:8px;
+      text-align:center;
+    }
+    p{
+      font-size:0.9rem;
+      line-height:1.55;
+      color:var(--muted);
+      text-align:justify;
+      text-justify:inter-word;
+    }
+    .section{
+      margin-top:16px;
+    }
+    .section-title{
+      font-size:1.05rem;
+      font-weight:600;
+      margin-bottom:6px;
+      text-align:left;
+    }
+    .prompt-text{
+      font-size:0.78rem;
+      line-height:1.6;
+      background:#020617;
+      border-radius:10px;
+      border:1px solid var(--border);
+      padding:10px 12px;
+      white-space:pre-wrap;
+    }
+    .btn-row{
+      margin-top:12px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      justify-content:flex-start;
+    }
+    .btn-row.top{
+      justify-content:center;
+      margin-top:16px;
+    }
+    a.btn,
+    button.btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding:8px 18px;
+      border-radius:999px;
+      text-decoration:none;
+      border:none;
+      background:linear-gradient(135deg,var(--accent),var(--accent2));
+      color:#020617;
+      font-weight:600;
+      font-size:0.88rem;
+      letter-spacing:0.02em;
+      cursor:pointer;
+      transition:transform 0.1s ease, filter 0.1s ease;
+    }
+    a.btn:hover,
+    button.btn:hover{
+      filter:brightness(1.06);
+      transform:translateY(-1px);
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Comunicación con Gradia para Consumertec</h1>
+
+    <p>
+      Antes de enviar tu archivo CSV a Gradia es fundamental construir un prompt claro,
+      específico y orientado al objetivo de análisis. Un buen prompt le explica al
+      modelo qué representan las columnas, qué tipo de comparaciones necesitas y qué
+      decisiones se tomarán con esos resultados. Mientras más contexto le des sobre el
+      experimento, el producto y la métrica clave (ΔE, blancura, manchas, cápsulas,
+      etc.), mejor interpretará los datos del CSV y más útiles serán las conclusiones
+      que genere. Piensa en el prompt como el briefing técnico que acompaña al archivo
+      numérico para que Gradia entienda el mundo Consumertec.
+    </p>
+
+    <div class="btn-row top">
+      <a class="btn" href="https://huggingface.co/spaces/alexacido/gradia2"
+         target="_blank" rel="noopener noreferrer">
+        Ir al Space alexacido/gradia2
+      </a>
+    </div>
+
+    <!-- Sección 1: Comparaciones de productos -->
+    <div class="section">
+      <div class="section-title">Prompt para comparaciones de productos</div>
+      <p id="prompt-text-1" class="prompt-text">
+Analiza el archivo OUTPUT_MAP_COMPARISONS.csv para identificar cuál es el valor de la columna PRODUCT_TEST que muestra el mejor desempeño general. Considera únicamente las filas en las que la columna RESPONSE tenga los valores "01.SUPERIOR" o "02.SUPERIOR_TREND", ya que indican un resultado favorable para PRODUCT_TEST frente a PRODUCT_BENCH. Evalúa cuántas veces cada producto alcanza estos resultados positivos, tomando en cuenta todas las combinaciones posibles de columnas. El producto que obtenga la mayor cantidad de resultados favorables debe considerarse como el de mejor desempeño. Presenta la conclusión en texto continuo, indicando claramente cuál es el producto con mejor rendimiento y por qué, basándote en la frecuencia con que supera a los demás en las comparaciones.
+      </p>
+
+      <div class="btn-row">
+        <button class="btn" type="button" onclick="copiarPrompt('prompt-text-1', this)">
+          Copiar Prompt
+        </button>
+      </div>
+    </div>
+
+    <!-- Sección 2: Blancura -->
+    <div class="section">
+      <div class="section-title">Blancura</div>
+      <p id="prompt-text-2" class="prompt-text">
+Para cada uno de los valores únicos de la columna "MONITOR", identifica cuáles son los productos ("PRODUCT") que presentan los valores más altos en cada una de las métricas de blancura: "1.2.WI_STw" (blancura estándar), "2.2.WI_GEw" (blancura verdosa), "3.2.WI_VOw" (blancura violácea) y "4.2.WI_LGw" (blancura luminosa). Para cada caso, indica en qué combinaciones específicas de las variables "MODALITY", "SCENARIOS", "WASH" y "PROCESS" se presentan esos valores máximos. Luego, compara entre los distintos productos dentro de cada tipo de monitor, resaltando si algún producto se destaca de forma consistente en más de una métrica o en múltiples combinaciones. Finalmente, resume qué productos muestran un mejor desempeño global de blancura en función del tipo de monitor utilizado, considerando la frecuencia con la que aparecen con los valores más altos y la diversidad de condiciones en las que lo hacen.
+      </p>
+
+      <div class="btn-row">
+        <button class="btn" type="button" onclick="copiarPrompt('prompt-text-2', this)">
+          Copiar Prompt
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function copiarPrompt(promptId, btnEl) {
+      const el = document.getElementById(promptId);
+      const texto = el.innerText.trim();
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(texto).then(() => {
+          mostrarConfirmacion(btnEl);
+        }).catch(() => fallbackCopy(texto, btnEl));
+      } else {
+        fallbackCopy(texto, btnEl);
+      }
+    }
+
+    function fallbackCopy(texto, btnEl) {
+      const temp = document.createElement("textarea");
+      temp.value = texto;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+      mostrarConfirmacion(btnEl);
+    }
+
+    function mostrarConfirmacion(btnEl) {
+      const original = btnEl.textContent;
+      btnEl.textContent = "Prompt copiado ✔";
+      setTimeout(() => { btnEl.textContent = original; }, 1800);
+    }
+  </script>
+</body>
+</html>
